@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>안내 호출</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui;
+      background: #ffffff;
+    }
+
+    button {
+      font-size: 48px;
+      padding: 40px 70px;
+      border-radius: 24px;
+      border: 0;
+      background: #0078ff;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+    }
+
+    .msg {
+      display: none;
+      justify-content: center;
+      align-items: center;
+
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+
+      width: 400px;
+      height: 180px;
+
+      background: #8a8a8a;
+      border-radius: 16px;
+
+      opacity: .95;
+    }
+
+    .msg-box {
+      text-align: center;
+      color: white;
+    }
+
+    .msg-title {
+      font-size: 32px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .msg-desc {
+      font-size: 20px;
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="btn">호출하기</button>
+
+  <div class="msg" id="msg">
+    <div class="msg-box">
+      <div class="msg-title">호출 완료!</div>
+      <div class="msg-desc">잠시만 기다려주세요.</div>
+    </div>
+  </div>
+
+  <script>
+    const TOPIC = "guswns32";
+    const msgEl = document.getElementById("msg");
+    const btn = document.getElementById("btn");
+
+    btn.onclick = async () => {
+      btn.disabled = true;
+
+      const message = `방문객이 오셨어요. (${new Date().toLocaleString()})`;
+
+      await fetch(`https://ntfy.sh/${TOPIC}?title=${encodeURIComponent("안내데스크 호출")}&priority=3`, {
+        method: "POST",
+        body: message
+      });
+
+      msgEl.style.display = 'flex';
+
+      setTimeout(() => {
+        btn.disabled = false;
+        msgEl.style.display = 'none';
+      }, 4000);
+    };
+  </script>
+
+</body>
+</html>
